@@ -1,0 +1,1301 @@
+/* Personal Google TV-inspired presentation for this TV. */
+#homeSurface.ctv-home {
+  background-color: #071019 !important;
+  background-image:
+    radial-gradient(circle at 78% 18%, rgba(38, 83, 122, 0.42), transparent 32%),
+    linear-gradient(135deg, #071828 0%, #050a11 62%, #020407 100%) !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  color: #fff;
+}
+.highlight-layer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0 !important;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-transform: scale(1.035);
+          transform: scale(1.035);
+  transition: opacity 1400ms ease, -webkit-transform 12000ms linear;
+  transition: opacity 1400ms ease, transform 12000ms linear;
+  transition: opacity 1400ms ease, transform 12000ms linear, -webkit-transform 12000ms linear;
+}
+.highlight-layer.visible {
+  opacity: 1;
+  -webkit-transform: scale(1);
+          transform: scale(1);
+}
+#homeSurface[data-sports='off'] .highlight-layer {
+  opacity: 0 !important;
+}
+.nfl-highlight-video {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0 !important;
+  width: 100%;
+  height: 100%;
+  background: #071019;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 900ms ease;
+}
+#homeSurface[data-feature-app='amazon'][data-league='nfl'] .nfl-highlight-video.ready {
+  opacity: 1;
+}
+#nflScoreMask {
+  position: absolute;
+  top: 52%;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1 !important;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(5, 12, 20, 0.36), rgba(5, 12, 20, 0.78) 48%, rgba(3, 8, 13, 0.92));
+  -webkit-backdrop-filter: blur(28px) saturate(0.82);
+          backdrop-filter: blur(28px) saturate(0.82);
+  transition: opacity 500ms ease;
+}
+#homeSurface[data-feature-app='amazon'][data-league='nfl'] #nflScoreMask {
+  opacity: 1;
+}
+.score-mask-grain {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  opacity: 0.16;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0, rgba(255, 255, 255, 0.07) 2px, transparent 2px, transparent 8px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 44%);
+}
+#homeSurface.ctv-home::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(2, 7, 12, 0.96) 0%, rgba(2, 7, 12, 0.80) 38%, rgba(2, 7, 12, 0.25) 73%, rgba(2, 7, 12, 0.08) 100%),
+    linear-gradient(180deg, rgba(2, 7, 12, 0.52) 0%, rgba(2, 7, 12, 0.04) 44%, rgba(2, 7, 12, 0.94) 100%);
+}
+#homeSurface > * {
+  z-index: 2;
+}
+#homeSurface .highlight-layer {
+  z-index: 0 !important;
+}
+#homeSurface .nfl-highlight-video {
+  z-index: 0 !important;
+}
+#homeSurface .ambient {
+  opacity: 0.06 !important;
+}
+
+#googleNav {
+  position: absolute;
+  top: 36px;
+  left: 70px;
+  z-index: 6;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+          align-items: center;
+  height: 52px;
+  padding: 0 5px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 20px;
+  font-weight: 600;
+}
+#googleNav span {
+  height: 42px;
+  padding: 0 24px;
+  border-radius: 21px;
+  line-height: 42px;
+}
+#googleNav span.active {
+  background: rgba(255, 255, 255, 0.94);
+  color: #10151c;
+}
+
+#googleFeature {
+  position: absolute;
+  top: 116px;
+  left: 70px;
+  z-index: 4;
+  width: 860px;
+  color: #fff;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.86);
+  pointer-events: none;
+}
+#googleFeature .google-kicker {
+  margin-bottom: 8px;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 21px;
+  font-weight: 600;
+}
+#googleFeature .google-kicker.live {
+  color: #ff5468;
+}
+#googleFeature h1 {
+  margin: 14px 0 10px;
+  font-size: 62px;
+  line-height: 1.04;
+  font-weight: 750;
+  letter-spacing: -1.5px;
+}
+.logo {
+  display: inline-block;
+  -webkit-flex: none;
+          flex: none;
+}
+.logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.hero-row {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+          align-items: center;
+  width: 700px;
+  height: 80px;
+}
+.hero-row .logo {
+  width: 78px;
+  height: 78px;
+  margin-right: 22px;
+  -webkit-filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
+          filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
+}
+.hero-row strong {
+  overflow: hidden;
+  font-size: 56px;
+  line-height: 1.1;
+  font-weight: 750;
+  letter-spacing: -1.4px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hero-row small {
+  -webkit-flex: 1;
+          flex: 1;
+  margin: 14px 0 0 16px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 24px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hero-row em {
+  min-width: 96px;
+  font-size: 64px;
+  line-height: 1;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  text-align: right;
+}
+.hero-row.lost strong,
+.hero-row.lost em {
+  color: rgba(255, 255, 255, 0.5);
+}
+.hero-meta {
+  margin: 10px 0 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 22px;
+  font-weight: 500;
+}
+.game-countdown {
+  display: -webkit-flex;
+  display: flex;
+  width: 560px;
+  margin-top: 14px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.11);
+  text-shadow: none;
+}
+.game-countdown > div {
+  -webkit-flex: 1;
+          flex: 1;
+  padding: 11px 4px 10px;
+  text-align: center;
+}
+.game-countdown small {
+  display: block;
+  margin-top: 2px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+}
+.game-countdown strong {
+  display: block;
+  color: #fff;
+  font-size: 32px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+.game-countdown .countdown-label {
+  padding-top: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 16px;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+header.ctv-header {
+  top: 34px;
+  left: 70px;
+  right: 70px;
+  height: 64px;
+  -webkit-align-items: flex-start;
+          align-items: flex-start;
+}
+#leftBlock {
+  position: absolute;
+  top: 3px;
+  right: 0;
+}
+#greeting,
+.divider,
+#date {
+  display: none !important;
+}
+#timeRow {
+  -webkit-align-items: center;
+          align-items: center;
+}
+#clock {
+  font-size: 32px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+#ampm {
+  margin: 0 0 2px 8px !important;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 16px !important;
+}
+#ampm::after {
+  content: '  MT';
+}
+#topButtons {
+  position: absolute;
+  top: 0;
+  right: 155px;
+  margin: 0;
+}
+.pill {
+  height: 50px !important;
+  margin-left: 10px !important;
+  padding: 0 16px !important;
+  border: 0 !important;
+  border-radius: 26px !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  font-size: 16px !important;
+}
+.pill svg {
+  width: 22px !important;
+  height: 22px !important;
+  margin-right: 8px !important;
+}
+.pill.focused {
+  background: #fff !important;
+  color: #111923 !important;
+}
+
+#hero {
+  display: block !important;
+  top: 616px !important;
+  left: 112px !important;
+  opacity: 1 !important;
+  color: rgba(255, 255, 255, 0.86) !important;
+  font-size: 24px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72) !important;
+}
+#hero::before {
+  content: 'Your apps  •  ';
+  color: rgba(255, 255, 255, 0.55);
+}
+#dockBand {
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+.item {
+  overflow: visible !important;
+}
+.card {
+  border-radius: 22px !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34) !important;
+}
+.item[data-app-id='amazon'] .card {
+  background: #06111f !important;
+}
+.item[data-app-id='com.disney.disneyplus-prod'] .card {
+  background: #071b42 !important;
+}
+.item[data-app-id='netflix'] .card {
+  background: #080808 !important;
+}
+.item[data-app-id='youtube.leanback.v4'] .card {
+  background: #151515 !important;
+}
+.item[data-app-id='com.gathin.nflstandings'] .card {
+  background: linear-gradient(145deg, #172637, #091018) !important;
+}
+.item[data-app-id='amazon'] .card img,
+.item[data-app-id='com.disney.disneyplus-prod'] .card img,
+.item[data-app-id='netflix'] .card img,
+.item[data-app-id='youtube.leanback.v4'] .card img {
+  top: 50% !important;
+  width: 76% !important;
+  height: 68% !important;
+  object-fit: contain !important;
+  -webkit-transform: translate(-50%, -50%) !important;
+          transform: translate(-50%, -50%) !important;
+}
+.item[data-app-id='com.gathin.nflstandings'] .card img {
+  top: 50% !important;
+  width: 78% !important;
+  height: 72% !important;
+  object-fit: contain !important;
+  -webkit-transform: translate(-50%, -50%) !important;
+          transform: translate(-50%, -50%) !important;
+}
+.item.focused .card {
+  -webkit-transform: scale(1.07) !important;
+          transform: scale(1.07) !important;
+  box-shadow: 0 0 0 4px #fff, 0 26px 54px rgba(0, 0, 0, 0.62) !important;
+}
+#glass {
+  opacity: 0 !important;
+}
+
+/* Lower app rows scroll up under the hero, so the sports layer steps aside for them. */
+#homeSurface[data-sports='off'] #hero,
+#homeSurface[data-sports='off'] #googleFeature,
+#homeSurface[data-sports='off'] #scoreTicker,
+#homeSurface[data-sports='off'] #photoCaption,
+#homeSurface[data-sports='off'] #teamGlow {
+  display: none !important;
+}
+
+/* Team-colour wash behind the featured matchup. Sits above the dark scrim, below all content. */
+#teamGlow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  opacity: 0.3;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 6% 20%, var(--glow-a, #26537a), transparent 30%),
+    radial-gradient(circle at 30% 34%, var(--glow-b, #26537a), transparent 30%);
+}
+
+/* Headline for the press photo in the backdrop. */
+#photoCaption {
+  position: absolute;
+  top: 388px;
+  right: 70px;
+  z-index: 4;
+  max-width: 720px;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 18px;
+  font-weight: 600;
+  text-align: right;
+  text-overflow: ellipsis;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Score strip: eight games across, pages turn on their own. */
+#scoreTicker {
+  position: absolute;
+  top: 434px;
+  right: 70px;
+  left: 70px;
+  z-index: 4;
+  pointer-events: none;
+}
+.ticker-head {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+          align-items: center;
+  -webkit-justify-content: space-between;
+          justify-content: space-between;
+  height: 30px;
+  margin-bottom: 10px;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 18px;
+  font-weight: 600;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+.ticker-head strong {
+  color: #fff;
+  font-weight: 800;
+}
+.key-hints span {
+  display: inline-block;
+  margin-left: 26px;
+  color: rgba(255, 255, 255, 0.82);
+  pointer-events: auto;
+}
+.key-hints b {
+  margin-right: 8px;
+  padding: 2px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.key-hints i {
+  display: inline-block;
+  width: 22px;
+  height: 10px;
+  margin-right: 9px;
+  border-radius: 5px;
+}
+.key-red {
+  background: #ff4d5e;
+}
+.key-yellow {
+  background: #f5c242;
+}
+.key-blue {
+  background: #2f7bff;
+}
+.key-green {
+  background: #2ecc71;
+}
+.ticker-row {
+  display: -webkit-flex;
+  display: flex;
+  margin: 0 -6px;
+}
+.score-card {
+  width: calc(12.5% - 12px);
+  height: 112px;
+  margin: 0 6px;
+  padding: 10px 14px 0;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 20px;
+  box-sizing: border-box;
+  background: rgba(24, 27, 32, 0.8);
+}
+.score-card.favorite {
+  border-color: #f5c242;
+  box-shadow: inset 0 0 0 1px #f5c242;
+}
+.score-status {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-justify-content: space-between;
+          justify-content: space-between;
+  margin-bottom: 5px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.score-status em {
+  margin-left: 8px;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.4);
+  font-style: normal;
+  text-overflow: ellipsis;
+}
+.score-card.live .score-status span {
+  color: #ff5468;
+}
+.score-line {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+          align-items: center;
+  height: 36px;
+  color: #fff;
+}
+.score-line .logo {
+  width: 30px;
+  height: 30px;
+  margin-right: 10px;
+}
+.score-line b {
+  -webkit-flex: 1;
+          flex: 1;
+  font-size: 20px;
+  font-weight: 800;
+}
+.score-line span:last-child {
+  font-size: 23px;
+  font-weight: 800;
+}
+.score-line.lost b,
+.score-line.lost span:last-child {
+  color: rgba(255, 255, 255, 0.46);
+}
+.ticker-empty {
+  margin: 0 6px;
+  padding: 40px 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 20px;
+}
+
+/* Five-minute ambient Chiefs reel. */
+#chiefsIdle {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 5000;
+  overflow: hidden;
+  visibility: hidden;
+  opacity: 0;
+  background: #020407;
+  color: #fff;
+  transition: opacity 700ms ease, visibility 0s linear 700ms;
+  pointer-events: none;
+}
+#chiefsIdle.visible {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+.chiefs-idle-video {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #020407;
+}
+.idle-shade {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background:
+    linear-gradient(180deg, rgba(2, 5, 8, 0.22), transparent 48%, rgba(2, 5, 8, 0.84)),
+    linear-gradient(90deg, rgba(2, 5, 8, 0.66), transparent 55%);
+}
+.idle-brand {
+  position: absolute;
+  top: 58px;
+  left: 70px;
+  padding: 9px 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-shadow: 0 2px 12px #000;
+}
+.idle-meta {
+  position: absolute;
+  left: 70px;
+  bottom: 74px;
+  width: 820px;
+  text-shadow: 0 3px 16px #000;
+}
+#idleWeek {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+}
+.idle-meta h2 {
+  margin: 8px 0 12px;
+  font-size: 54px;
+  line-height: 1.04;
+  letter-spacing: -1px;
+}
+.idle-meta p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+.idle-sound {
+  margin-right: 22px;
+}
+.idle-return {
+  position: absolute;
+  right: 70px;
+  bottom: 76px;
+  padding: 13px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 28px;
+  background: rgba(4, 9, 14, 0.62);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Full-league standings overlay, sized for a 1080p television. */
+#nflStandingsPanel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 6000;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+          align-items: center;
+  -webkit-justify-content: center;
+          justify-content: center;
+  visibility: hidden;
+  opacity: 0;
+  background: rgba(1, 5, 9, 0.82);
+  color: #fff;
+  transition: opacity 260ms ease, visibility 0s linear 260ms;
+}
+#nflStandingsPanel.visible {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+.standings-card {
+  width: 1660px;
+  height: 920px;
+  padding: 30px 38px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 34px;
+  box-sizing: border-box;
+  background: rgba(22, 24, 29, 0.98);
+  box-shadow: 0 36px 100px rgba(0, 0, 0, 0.68);
+}
+.standings-head {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: flex-end;
+          align-items: flex-end;
+  -webkit-justify-content: space-between;
+          justify-content: space-between;
+  height: 78px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+.standings-head span {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+.standings-head h2 {
+  margin: 4px 0 0;
+  font-size: 38px;
+  line-height: 1;
+}
+.standings-close,
+.standings-note {
+  color: rgba(255, 255, 255, 0.56);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+.standings-controls {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+          align-items: center;
+}
+.nfl-view-tab {
+  margin-right: 9px;
+  padding: 10px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.055);
+  color: rgba(255, 255, 255, 0.62);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.3px;
+}
+.nfl-view-tab.active {
+  border-color: transparent;
+  background: rgba(255, 255, 255, 0.94);
+  color: #10151c;
+}
+.standings-close {
+  margin-left: 12px;
+}
+.standings-conferences {
+  display: -webkit-flex;
+  display: flex;
+  margin: 14px -14px 0;
+}
+.conference {
+  width: 50%;
+  margin: 0 14px;
+}
+.conference h3 {
+  margin: 0 0 5px;
+  color: #fff;
+  font-size: 23px;
+  letter-spacing: 2px;
+}
+.standing-labels,
+.standing-row {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+          align-items: center;
+}
+.standing-labels {
+  height: 24px;
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+.standing-labels span:first-child {
+  width: 60px;
+}
+.standing-labels span:nth-child(2) {
+  -webkit-flex: 1;
+          flex: 1;
+}
+.standing-row {
+  height: 41px;
+  padding: 0 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 7px;
+  box-sizing: border-box;
+  font-size: 17px;
+}
+.standing-seed {
+  width: 40px;
+  color: rgba(255, 255, 255, 0.46);
+  font-size: 13px;
+  font-weight: 800;
+}
+.standing-row .logo {
+  width: 30px;
+  height: 30px;
+  margin-right: 14px;
+}
+.playoff-team .logo {
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+}
+.standing-abbr {
+  width: 62px;
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 900;
+}
+.standing-name {
+  -webkit-flex: 1;
+          flex: 1;
+  color: rgba(255, 255, 255, 0.78);
+}
+.standing-row strong {
+  width: 72px;
+  text-align: right;
+}
+.standing-row.chiefs-row {
+  border-top-color: transparent;
+  background: linear-gradient(90deg, rgba(245, 194, 66, 0.4), rgba(245, 194, 66, 0.1));
+  box-shadow: inset 4px 0 #f5c242;
+}
+.standing-row.chiefs-row span,
+.standing-row.chiefs-row strong {
+  color: #fff;
+}
+.standings-note {
+  margin-top: 12px;
+  text-align: right;
+}
+
+/* Hypothetical postseason bracket from the current seven seeds. */
+.playoff-picture {
+  display: none;
+  -webkit-flex-wrap: wrap;
+          flex-wrap: wrap;
+  margin: 14px -10px 0;
+}
+#nflStandingsPanel.show-playoffs .standings-conferences {
+  display: none;
+}
+#nflStandingsPanel.show-playoffs .playoff-picture {
+  display: -webkit-flex;
+  display: flex;
+}
+.playoff-conference {
+  width: calc(50% - 20px);
+  height: 640px;
+  margin: 0 10px;
+  padding: 17px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 20px;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.028);
+}
+.playoff-conf-head {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+          align-items: center;
+  -webkit-justify-content: space-between;
+          justify-content: space-between;
+}
+.playoff-conf-head h3 {
+  margin: 0;
+  font-size: 23px;
+  letter-spacing: 1.7px;
+}
+.playoff-conf-head span {
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.6px;
+}
+.playoff-round-labels {
+  display: -webkit-flex;
+  display: flex;
+  margin: 18px 0 9px;
+  color: rgba(255, 255, 255, 0.43);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+}
+.playoff-round-labels span:first-child {
+  width: 42%;
+}
+.playoff-round-labels span:nth-child(2) {
+  width: 36%;
+}
+.playoff-round-labels span:last-child {
+  width: 22%;
+}
+.playoff-bracket {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+          align-items: center;
+  height: 520px;
+}
+.playoff-round {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+          flex-direction: column;
+  -webkit-justify-content: center;
+          justify-content: center;
+}
+.wild-card-round {
+  width: 42%;
+}
+.divisional-round {
+  width: 32%;
+}
+.championship-round {
+  width: 20%;
+}
+.bracket-arrow {
+  width: 3%;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 31px;
+  font-weight: 300;
+  text-align: center;
+}
+.playoff-match,
+.bye-card,
+.path-card,
+.championship-round {
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 13px;
+  background: rgba(4, 10, 17, 0.82);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+}
+.playoff-match {
+  margin: 8px 0;
+  padding: 6px;
+}
+.playoff-team {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+          align-items: center;
+  height: 39px;
+  padding: 0 6px;
+  border-radius: 7px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 12px;
+}
+.playoff-team + .playoff-team {
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+.playoff-team .playoff-seed {
+  width: 22px;
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 11px;
+  font-weight: 900;
+}
+.playoff-team strong {
+  width: 36px;
+  color: #fff;
+  font-size: 14px;
+}
+.playoff-team > span:nth-child(3) {
+  -webkit-flex: 1;
+          flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.playoff-team em {
+  margin-left: 5px;
+  color: #fff;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 800;
+}
+.playoff-team.playoff-chiefs {
+  background: linear-gradient(90deg, rgba(245, 194, 66, 0.4), rgba(245, 194, 66, 0.1));
+  box-shadow: inset 3px 0 #f5c242;
+}
+.playoff-team.playoff-chiefs span,
+.playoff-team.playoff-chiefs strong,
+.playoff-team.playoff-chiefs em {
+  color: #fff;
+}
+.bye-card,
+.path-card {
+  padding: 11px 9px;
+}
+.bye-card {
+  margin-bottom: 40px;
+}
+.bye-card > small {
+  display: block;
+  margin-bottom: 6px;
+  color: #f5c242;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.1px;
+}
+.bye-card p,
+.path-card span {
+  display: block;
+  margin: 7px 3px 0;
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 10px;
+  line-height: 1.3;
+}
+.path-card strong {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 11px;
+}
+.championship-round {
+  min-height: 180px;
+  padding: 15px 10px;
+  box-sizing: border-box;
+  text-align: center;
+}
+.trophy-mark {
+  margin-bottom: 12px;
+  color: #f5c242;
+  font-size: 24px;
+}
+.championship-round strong,
+.championship-round span,
+.championship-round small {
+  display: block;
+}
+.championship-round strong {
+  font-size: 13px;
+  line-height: 1.25;
+}
+.championship-round span {
+  margin-top: 10px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 11px;
+}
+.championship-round small {
+  margin-top: 16px;
+  color: rgba(255, 255, 255, 0.36);
+  font-size: 9px;
+  line-height: 1.3;
+}
+.super-bowl-path {
+  position: relative;
+  width: calc(100% - 20px);
+  height: 56px;
+  margin: 10px 10px 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 17px;
+  background: rgba(255, 255, 255, 0.05);
+  text-align: center;
+}
+.super-bowl-path > span,
+.super-bowl-path > strong {
+  display: inline-block;
+  margin: 11px 34px 0;
+}
+.super-bowl-path > span {
+  color: rgba(255, 255, 255, 0.56);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+}
+.super-bowl-path > strong {
+  color: #fff;
+  font-size: 20px;
+  letter-spacing: 1.5px;
+}
+.super-bowl-path > small {
+  position: absolute;
+  right: 14px;
+  bottom: 5px;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 8px;
+  letter-spacing: 0.6px;
+}
+
+/* First-run (and YELLOW button) favorite-team picker: one step per competition, eight tiles a row. */
+#teamSetup {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 6500;
+  display: none;
+  padding: 46px 70px 0;
+  box-sizing: border-box;
+  color: #fff;
+  background: #0c0e12;
+}
+#teamSetup.visible {
+  display: block;
+}
+.setup-steps {
+  display: -webkit-flex;
+  display: flex;
+  margin: 0 -5px;
+}
+.setup-steps span {
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-align-items: center;
+          align-items: center;
+  height: 38px;
+  margin: 0 5px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 19px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.setup-steps span.active {
+  border-color: transparent;
+  background: rgba(255, 255, 255, 0.94);
+  color: #10151c;
+}
+.setup-steps .logo {
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
+}
+.setup-head {
+  margin: 24px 0 14px;
+}
+.setup-head span {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 19px;
+  font-weight: 600;
+}
+.setup-head h2 {
+  margin: 6px 0 8px;
+  font-size: 52px;
+  line-height: 1.05;
+  letter-spacing: -1px;
+}
+.setup-head p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 21px;
+}
+.setup-grid {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+          flex-wrap: wrap;
+  -webkit-align-content: flex-start;
+          align-content: flex-start;
+  height: 716px;
+  margin: 0 -8px;
+  padding: 6px 0;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+.setup-tile {
+  width: calc(12.5% - 16px);
+  height: 124px;
+  margin: 8px;
+  padding-top: 15px;
+  border: 2px solid transparent;
+  border-radius: 18px;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.05);
+  text-align: center;
+}
+.setup-tile .logo {
+  display: block;
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 9px;
+}
+.setup-tile strong {
+  display: block;
+  padding: 0 8px;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 15px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.setup-tile.picked {
+  border-color: rgba(245, 194, 66, 0.75);
+}
+.setup-tile.focused {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.17);
+  -webkit-transform: scale(1.06);
+          transform: scale(1.06);
+}
+.setup-tile.focused strong {
+  color: #fff;
+}
+.setup-skip {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 40px;
+  line-height: 60px;
+}
+.setup-note {
+  width: 100%;
+  margin: 8px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 20px;
+}
+.setup-foot {
+  position: absolute;
+  bottom: 30px;
+  left: 70px;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 17px;
+  font-weight: 600;
+}
+.setup-foot b {
+  margin-right: 6px;
+  padding: 2px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 7px;
+  font-size: 13px;
+}
+.setup-foot i {
+  display: inline-block;
+  width: 22px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 5px;
+}
+
+/* Big NFL story pop-up, top right, 25 seconds. */
+#newsPopup {
+  position: fixed;
+  top: 108px;
+  right: 70px;
+  z-index: 7000;
+  display: -webkit-flex;
+  display: flex;
+  width: 660px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-left: 6px solid #ff4d5e;
+  border-radius: 18px;
+  box-sizing: border-box;
+  background: rgba(9, 15, 24, 0.97);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  color: #fff;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-transform: translateX(40px);
+          transform: translateX(40px);
+  transition: opacity 350ms ease, transform 350ms ease, visibility 0s linear 350ms;
+}
+#newsPopup.visible {
+  visibility: visible;
+  opacity: 1;
+  -webkit-transform: none;
+          transform: none;
+  transition-delay: 0s;
+}
+#newsPopup img {
+  -webkit-flex: none;
+          flex: none;
+  width: 176px;
+  height: 99px;
+  margin-right: 16px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+#newsPopup span {
+  color: #ff5468;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+#newsPopup strong {
+  display: block;
+  margin: 5px 0 6px;
+  font-size: 23px;
+  line-height: 1.2;
+}
+#newsPopup p {
+  max-height: 44px;
+  margin: 0;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 16px;
+  line-height: 1.35;
+}

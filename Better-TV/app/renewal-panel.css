@@ -1,0 +1,100 @@
+#renewalPanel,
+.root-settings,
+#updatePanel {
+  font-family: Outfit, sans-serif;
+}
+
+#homeRoutingToggle[hidden],
+#homeKeepSource[hidden],
+#homeKeepSourceHint[hidden] {
+  display: none;
+}
+
+#renewalDetails:focus {
+  outline: 3px solid #e2e8f1;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Helper diagnostics stay inside the physical viewport, including 720p TVs. */
+.helper-panel .root-settings-card {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+          flex-direction: column;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+.helper-panel .root-settings-card > h1,
+.helper-panel .root-settings-card > p,
+.helper-panel .renewal-actions {
+  -webkit-flex-shrink: 0;
+          flex-shrink: 0;
+}
+.helper-panel-diagnostics {
+  -webkit-flex: 0 1 auto;
+          flex: 0 1 auto;
+  min-height: 100px;
+  max-height: 38vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  font-size: 20px;
+  line-height: 1.35;
+  margin: 8px 0 0;
+  padding: 12px;
+  border: 1px solid #626a76;
+  border-radius: 8px;
+}
+.helper-panel-diagnostics[hidden] {
+  display: none;
+}
+.helper-panel-diagnostics:focus {
+  outline: 3px solid #b8d3ff;
+  outline-offset: -3px;
+}
+@media (max-height: 800px) {
+  .helper-panel .root-settings-card {
+    padding: 24px 32px;
+  }
+  .helper-panel h1 {
+    font-size: 32px;
+  }
+  .helper-panel p,
+  .helper-panel .settings-status {
+    font-size: 21px;
+  }
+  .helper-panel button {
+    font-size: 22px;
+    padding: 12px 18px;
+  }
+  .helper-panel-diagnostics {
+    font-size: 18px;
+  }
+}
+
+#developerSettings {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: column;
+          flex-direction: column;
+  overflow: hidden;
+}
+#developerSettings .settings-heading,
+#developerSettings .settings-footer {
+  -webkit-flex-shrink: 0;
+          flex-shrink: 0;
+}
+#developerSettings .developer-content {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px;
+  margin: 12px -8px 0;
+}
+#developerSettings #renewalStatus {
+  margin-top: 0;
+}
+
+#developerSettings .renewal-history {
+  white-space: pre-line;
+}

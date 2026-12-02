@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "themes": [
+    {
+      "id": "builtin:liquid-glass",
+      "title": "Liquid Glass",
+      "version": "1.1.0",
+      "url": "themes/liquid-glass/cytv-theme.json",
+      "digest": "6652d7b2c3baaea178e0586472c40bbf647a48102d0a17d2e8e3e73ad4156272"
+    },
+    {
+      "id": "builtin:ribbon",
+      "title": "Ribbon",
+      "version": "1.4.0",
+      "url": "themes/ribbon/cytv-theme.json",
+      "digest": "d5b50a2b05e485f3c1cb086d27fb44dc33dbdfd3dd97ca80e3c53ba823ac7071"
+    }
+  ]
+}

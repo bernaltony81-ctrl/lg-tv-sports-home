@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "themeApiVersion": 1,
+  "id": "builtin:ribbon",
+  "title": "Ribbon",
+  "description": "Black Hole by Xecutioner, recorded at native 3840x2160, with a fixed eight-card skewed app ribbon.",
+  "author": {
+    "name": "CYTV contributors; video by Xecutioner",
+    "url": "https://github.com/razdva122"
+  },
+  "themeVersion": "1.4.0",
+  "layout": {
+    "preset": "scenic-grid",
+    "columns": 8,
+    "spacingScale": 1,
+    "textScale": 1,
+    "focusScale": 1.1,
+    "allowColumnOverride": false,
+    "ribbon": {
+      "left": 256,
+      "right": 84,
+      "bottom": 0,
+      "cardHeight": 180,
+      "gap": 0,
+      "skewDeg": -13,
+      "focusLift": 36,
+      "iconScale": 0.65,
+      "shortcuts": "bottom-left",
+      "edgeNavigation": "shortcuts",
+      "labels": "focused-above",
+      "showClock": false
+    },
+    "weather": {
+      "formats": [],
+      "scale": 1,
+      "padding": 0,
+      "icons": "fill"
+    }
+  },
+  "defaults": {
+    "wallpaperAssetId": "wallpaper",
+    "dim": 0.28,
+    "accent": "#ffffff"
+  },
+  "assets": [
+    {
+      "id": "wallpaper",
+      "path": "assets/wallpaper-09a813e920f3a56fb81194b89c12069cdf2d8d09e33b5b235da40c53fb39e0a3.jpg",
+      "mediaType": "image/jpeg",
+      "width": 3840,
+      "height": 2160,
+      "size": 566940,
+      "sha256": "09a813e920f3a56fb81194b89c12069cdf2d8d09e33b5b235da40c53fb39e0a3"
+    },
+    {
+      "id": "preview",
+      "path": "assets/preview-d978ea2db9dfdc68e47a6c39edef576c9245d0cce8a3e90dccc968ef714b63a0.jpg",
+      "mediaType": "image/jpeg",
+      "width": 960,
+      "height": 540,
+      "size": 82581,
+      "sha256": "d978ea2db9dfdc68e47a6c39edef576c9245d0cce8a3e90dccc968ef714b63a0"
+    }
+  ],
+  "previewAssetId": "preview",
+  "license": {
+    "identifier": "LicenseRef-Xecutioner-NonCommercial",
+    "textPath": "documents/0-ef2c9dee57bcc55339247c34ab6460d9632669a06c764df68b49e1363857964d.txt",
+    "creditsPath": "documents/1-a111ee9dd92cf115657a4ad197a24b0ff15dee4da540b9cf5cdd95c0cff37b6d.txt"
+  },
+  "wallpaperVideo": {
+    "variants": [
+      {
+        "quality": "4k",
+        "path": "videos/4k-37a30030526f89a939ad09c852736a9d0b01722630e2aca01869da2a70f256fb.mp4",
+        "mediaType": "video/mp4",
+        "width": 3840,
+        "height": 2160,
+        "size": 11206369,
+        "sha256": "37a30030526f89a939ad09c852736a9d0b01722630e2aca01869da2a70f256fb"
+      },
+      {
+        "quality": "1080p",
+        "path": "videos/1080p-f8d669b241905e0699b57d13fff111ef4bd3e916a9b3343639347ad7f9036244.mp4",
+        "mediaType": "video/mp4",
+        "width": 1920,
+        "height": 1080,
+        "size": 2636966,
+        "sha256": "f8d669b241905e0699b57d13fff111ef4bd3e916a9b3343639347ad7f9036244"
+      }
+    ]
+  },
+  "source": {
+    "repository": "https://github.com/razdva122/clean-your-tv-lg-webos",
+    "commit": "5052717b1d436b385d01f067976c2362fb401c08"
+  },
+  "requires": {
+    "minimumHomeVersion": "1.6.1",
+    "capabilities": [
+      "weather-v1",
+      "video-wallpaper-v1",
+      "ribbon-layout-v1"
+    ]
+  },
+  "rules": {
+    "path": "rules/eae765507a0c4c3bc0f30c2f0ed0c735af35c9037a03c4fa866f0a25489254e0.json",
+    "size": 5047,
+    "sha256": "eae765507a0c4c3bc0f30c2f0ed0c735af35c9037a03c4fa866f0a25489254e0"
+  },
+  "documents": [
+    {
+      "path": "documents/0-ef2c9dee57bcc55339247c34ab6460d9632669a06c764df68b49e1363857964d.txt",
+      "size": 1167,
+      "sha256": "ef2c9dee57bcc55339247c34ab6460d9632669a06c764df68b49e1363857964d"
+    },
+    {
+      "path": "documents/1-a111ee9dd92cf115657a4ad197a24b0ff15dee4da540b9cf5cdd95c0cff37b6d.txt",
+      "size": 782,
+      "sha256": "a111ee9dd92cf115657a4ad197a24b0ff15dee4da540b9cf5cdd95c0cff37b6d"
+    }
+  ]
+}
