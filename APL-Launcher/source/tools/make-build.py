@@ -19,9 +19,10 @@ SCRIPTS = [
     "js/diag.js", "js/webos.js", "js/lang-fr.js", "js/lang-ms.js", "js/lang-pl.js", "js/lang-tr.js", "js/lang-pt.js", "js/i18n.js", "js/catalog.js", "js/webos-system.js", "js/system.js", "js/keys.local.js", "js/liveshelf.js", "js/icons.js", "js/qr.js",
     "js/apps.js", "js/autoart.js", "js/genart.js", "js/navigation.js", "js/services.js", "js/settings-tree.js", "js/webos-settings.js", "js/settings.js",
     "js/controlcenter.js", "js/avatars.local.js", "js/profiles.js", "js/devices.js", "js/sources.js", "js/search.js", "js/appmenu.js", "js/aerials.js", "js/screensaver.js", "js/folders.js", "js/switcher.js", "js/widgets.js", "js/weather.js", "js/overlay.js",
-    "js/updater.js", "js/ha.js", "js/home-app.js", "js/homeassistant.js", "js/launcher.js", "js/trailer.js", "js/glass.js", "js/preview.js",
+    # sports.js (the Sports tile, not in upstream) before launcher.js, which lists the tile only when it is loaded
+    "js/updater.js", "js/ha.js", "js/home-app.js", "js/homeassistant.js", "js/sports.js", "js/launcher.js", "js/trailer.js", "js/glass.js", "js/preview.js",
 ]
-STYLES = ["css/launcher.css", "css/home-app.css", "css/glass.css"]
+STYLES = ["css/launcher.css", "css/home-app.css", "css/glass.css", "css/sports.css"]
 LOADER = 1          # raise it when boot.js changes: the screens will ask for APL Launcher Setup
 REINSTALL = "1.0.0"  # minimum installed version: raise it when config.xml changes (permissions…)
 

@@ -1,0 +1,208 @@
+/* The Sports tile's Top Shelf and its screens (js/sports.js). Not part of upstream APL Launcher.
+   1920 x 1080, like launcher.css. No flex gap, inset or backdrop-filter: this TV's browser is older
+   than the ones upstream is tested on. Gold marks a favorite team; everything else stays neutral. */
+
+.vtile--sports { background: linear-gradient(180deg, #2fbf71 0%, #12703f 100%); color: #fff; }
+.vtile--sports svg { width: 92px; height: 92px; }
+.brandcard__glyph.vtile--sports svg { width: 180px; height: 180px; }
+
+/* ---------- backdrop: over the tile's own artwork, under the dock ---------- */
+#sportsBackdrop, #sportsHub {
+    position: fixed;
+    top: 0; right: 0; bottom: 0; left: 0;
+    visibility: hidden;        /* shown and hidden at once: a fade of two full-screen layers costs frames on this TV */
+    pointer-events: none;
+}
+#sportsBackdrop { z-index: 1; background: #0b0d11; }
+#sportsHub { z-index: 4; color: #fff; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85); }
+.sports-on #sportsBackdrop, .sports-on #sportsHub { visibility: visible; }
+/* The shelf's own title and "Press ▲" hint describe the artwork this covers. */
+.sports-on .shelfinfo, .sports-on .hint { opacity: 0 !important; }
+
+.sp-photo, #sportsBackdrop video, .sp-shade {
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    width: 100%;
+    height: 100%;
+}
+.sp-photo {
+    background-position: center top;
+    background-size: cover;
+    opacity: 0;
+    transition: opacity 1400ms ease;
+}
+.sp-photo.is-visible { opacity: 1; }
+#sportsBackdrop video { object-fit: cover; opacity: 0; transition: opacity 900ms ease; }
+#sportsBackdrop video.is-ready { opacity: 1; }
+/* Dark on the left for the game, dark at the bottom for the scores and the dock; a wash of the two
+   team colours behind the logos. */
+.sp-shade::before {
+    content: "";
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    opacity: 0.3;
+    background:
+        radial-gradient(circle at 8% 26%, var(--glow-a, #26537a), transparent 26%),
+        radial-gradient(circle at 26% 38%, var(--glow-b, #26537a), transparent 26%);
+}
+.sp-shade {
+    background:
+        linear-gradient(90deg, rgba(5, 7, 10, 0.94) 0%, rgba(5, 7, 10, 0.78) 34%, rgba(5, 7, 10, 0.2) 70%, rgba(5, 7, 10, 0.05) 100%),
+        linear-gradient(180deg, rgba(5, 7, 10, 0.45) 0%, rgba(5, 7, 10, 0) 30%, rgba(5, 7, 10, 0.55) 54%, #05070a 80%);
+}
+
+/* ---------- the game ---------- */
+.sp-feature { position: absolute; top: 150px; left: 90px; width: 900px; }
+.sp-kicker { margin-bottom: 10px; color: rgba(255, 255, 255, 0.7); font-size: 24px; font-weight: 500; }
+.sp-kicker.is-live { color: #ff5468; }
+.sp-feature h1 { margin: 16px 0 12px; font-size: 68px; line-height: 1.05; font-weight: 700; letter-spacing: -1.5px; }
+.sp-logo { display: inline-block; -webkit-flex: none; flex: none; }
+.sp-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.sp-row { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; width: 760px; height: 92px; }
+.sp-row .sp-logo { width: 84px; height: 84px; margin-right: 24px; -webkit-filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6)); filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6)); }
+.sp-row strong { overflow: hidden; font-size: 62px; line-height: 1.1; font-weight: 700; letter-spacing: -1.5px; text-overflow: ellipsis; white-space: nowrap; }
+.sp-row small { -webkit-flex: 1; flex: 1; margin: 16px 0 0 18px; color: rgba(255, 255, 255, 0.6); font-size: 26px; font-weight: 500; white-space: nowrap; }
+.sp-row em { min-width: 110px; font-size: 70px; line-height: 1; font-style: normal; font-weight: 700; letter-spacing: -1.5px; text-align: right; }
+.sp-row.is-lost strong, .sp-row.is-lost em { color: rgba(255, 255, 255, 0.5); }
+.sp-meta { margin: 12px 0 0; color: rgba(255, 255, 255, 0.82); font-size: 25px; font-weight: 500; }
+
+.sp-countdown { display: -webkit-flex; display: flex; width: 600px; margin-top: 18px; border-radius: 22px; background: rgba(255, 255, 255, 0.12); text-shadow: none; }
+.sp-countdown > div { -webkit-flex: 1; flex: 1; padding: 12px 4px 11px; text-align: center; }
+.sp-countdown strong { display: block; font-size: 36px; line-height: 1; font-weight: 700; }
+.sp-countdown small { display: block; margin-top: 3px; color: rgba(255, 255, 255, 0.55); font-size: 13px; font-weight: 600; letter-spacing: 0.6px; }
+.sp-countdown .sp-countdown__label { padding-top: 13px; color: rgba(255, 255, 255, 0.72); font-size: 18px; line-height: 1.25; font-weight: 600; }
+
+/* The headline of the photo, or the title of the clip, in the backdrop */
+.sp-caption { position: absolute; top: 566px; right: 90px; max-width: 760px; overflow: hidden; color: rgba(255, 255, 255, 0.84); font-size: 20px; font-weight: 500; text-align: right; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- score strip: eight games across, pages turn on their own ---------- */
+.sp-ticker { position: absolute; top: 606px; right: 84px; left: 84px; }
+.sp-ticker__head { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between; height: 32px; margin: 0 6px 10px; color: rgba(255, 255, 255, 0.64); font-size: 20px; font-weight: 500; }
+.sp-ticker__head strong { color: #fff; font-weight: 700; }
+.sp-ticker__head b { margin-right: 10px; padding: 2px 9px; border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 8px; font-size: 15px; font-weight: 700; }
+.sp-ticker__row { display: -webkit-flex; display: flex; }
+.sp-ticker__empty { margin: 0 6px; padding: 38px 0; color: rgba(255, 255, 255, 0.7); font-size: 22px; }
+.sp-card { width: calc(12.5% - 12px); height: 114px; margin: 0 6px; padding: 10px 14px 0; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 22px; box-sizing: border-box; background: rgba(28, 30, 36, 0.82); text-shadow: none; }
+.sp-card.is-favorite { border-color: #f5c242; box-shadow: inset 0 0 0 1px #f5c242; }
+.sp-card__status { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; margin-bottom: 5px; color: rgba(255, 255, 255, 0.6); font-size: 15px; font-weight: 600; white-space: nowrap; }
+.sp-card__status em { margin-left: 8px; overflow: hidden; color: rgba(255, 255, 255, 0.4); font-style: normal; text-overflow: ellipsis; }
+.sp-card.is-live .sp-card__status span { color: #ff5468; }
+.sp-line { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; height: 36px; }
+.sp-line .sp-logo { width: 30px; height: 30px; margin-right: 10px; }
+.sp-line b { -webkit-flex: 1; flex: 1; font-size: 21px; font-weight: 700; }
+.sp-line span:last-child { font-size: 24px; font-weight: 700; }
+.sp-line.is-lost b, .sp-line.is-lost span:last-child { color: rgba(255, 255, 255, 0.46); }
+
+/* ---------- screens of its own: standings, team picker, highlights reel ---------- */
+#sportsPanel, #sportsSetup, #sportsReel {
+    position: fixed;
+    top: 0; right: 0; bottom: 0; left: 0;
+    z-index: 70;
+    display: none;
+    color: #fff;
+}
+#sportsPanel.is-open, #sportsReel.is-open { display: block; }
+#sportsSetup.is-open { display: block; }
+
+#sportsPanel { background: rgba(0, 0, 0, 0.72); }
+.sp-panel__card { position: absolute; top: 70px; left: 110px; width: 1700px; height: 940px; padding: 34px 44px 24px; border-radius: 40px; box-sizing: border-box; background: #1c1d22; box-shadow: 0 40px 110px rgba(0, 0, 0, 0.7); }
+.sp-panel__head { display: -webkit-flex; display: flex; -webkit-align-items: flex-end; align-items: flex-end; -webkit-justify-content: space-between; justify-content: space-between; height: 84px; padding-bottom: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+.sp-panel__head span { color: rgba(255, 255, 255, 0.6); font-size: 20px; font-weight: 500; }
+.sp-panel__head h2 { margin: 4px 0 0; font-size: 44px; line-height: 1; font-weight: 700; }
+.sp-panel__tabs b { display: inline-block; height: 40px; margin-left: 8px; padding: 0 20px; border-radius: 20px; background: rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.72); font-size: 18px; font-weight: 600; line-height: 40px; }
+.sp-panel__tabs b.is-active { background: #f5f5f7; color: #1c1c1e; }
+.sp-panel__tabs i { margin-left: 22px; color: rgba(255, 255, 255, 0.55); font-size: 17px; font-style: normal; font-weight: 500; }
+.sp-panel__note { margin-top: 12px; color: rgba(255, 255, 255, 0.5); font-size: 16px; text-align: right; }
+.sp-conferences { display: -webkit-flex; display: flex; margin: 14px -16px 0; }
+.sp-conference { width: 50%; margin: 0 16px; }
+.sp-conference h3, .sp-tree h3 { margin: 0 0 8px; font-size: 24px; font-weight: 700; }
+.sp-standing { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; height: 42px; padding: 0 12px; border-top: 1px solid rgba(255, 255, 255, 0.07); border-radius: 9px; box-sizing: border-box; font-size: 19px; }
+.sp-standing span:first-child { width: 40px; color: rgba(255, 255, 255, 0.46); font-size: 15px; font-weight: 600; }
+.sp-standing .sp-logo { width: 30px; height: 30px; margin-right: 14px; }
+.sp-standing b { width: 66px; font-weight: 700; }
+.sp-standing i { -webkit-flex: 1; flex: 1; color: rgba(255, 255, 255, 0.78); font-style: normal; }
+.sp-standing.is-favorite, .sp-seed.is-favorite { border-top-color: transparent; background: linear-gradient(90deg, rgba(245, 194, 66, 0.4), rgba(245, 194, 66, 0.1)); box-shadow: inset 4px 0 #f5c242; }
+
+.sp-tree { display: -webkit-flex; display: flex; margin: 16px -10px 0; }
+.sp-tree section { width: calc(50% - 20px); height: 690px; margin: 0 10px; padding: 20px 20px 0; border-radius: 24px; box-sizing: border-box; background: rgba(255, 255, 255, 0.04); }
+.sp-tree__labels { display: -webkit-flex; display: flex; margin: 10px 0 0; color: rgba(255, 255, 255, 0.5); font-size: 15px; font-weight: 600; }
+.sp-tree__labels span:first-child { width: 45%; }
+.sp-tree__labels span:nth-child(2) { width: 35%; }
+.sp-bracket { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; height: 580px; }
+.sp-round { width: 41%; }
+.sp-round + .sp-arrow + .sp-round { width: 31%; }
+.sp-round--final { width: 22% !important; text-align: center; }
+.sp-arrow { width: 3%; color: rgba(255, 255, 255, 0.4); font-size: 32px; text-align: center; }
+.sp-match { margin: 10px 0; padding: 7px; border-radius: 15px; background: rgba(0, 0, 0, 0.32); }
+.sp-match small { display: block; margin: 4px 6px 6px; color: rgba(255, 255, 255, 0.6); font-size: 13px; font-weight: 600; }
+.sp-match p { margin: 6px; color: rgba(255, 255, 255, 0.5); font-size: 13px; line-height: 1.3; }
+.sp-match > strong { display: block; margin: 12px 4px 0; font-size: 16px; line-height: 1.25; }
+.sp-seed { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; height: 42px; padding: 0 8px; border-radius: 9px; color: rgba(255, 255, 255, 0.76); font-size: 14px; }
+.sp-seed > span:first-child { width: 22px; color: rgba(255, 255, 255, 0.45); font-weight: 700; }
+.sp-seed .sp-logo { width: 26px; height: 26px; margin-right: 8px; }
+.sp-seed strong { width: 42px; color: #fff; font-size: 16px; }
+.sp-seed > span:nth-child(4) { -webkit-flex: 1; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sp-seed em { margin-left: 6px; color: #fff; font-size: 13px; font-style: normal; font-weight: 700; }
+
+/* Team picker: one step per competition, eight tiles a row */
+#sportsSetup { padding: 46px 78px 0; box-sizing: border-box; background: #0c0e12; }
+.sp-steps { display: -webkit-flex; display: flex; margin: 0 -5px; }
+.sp-steps span { display: -webkit-inline-flex; display: inline-flex; -webkit-align-items: center; align-items: center; height: 40px; margin: 0 5px; padding: 0 16px; border-radius: 20px; background: rgba(255, 255, 255, 0.08); color: rgba(255, 255, 255, 0.6); font-size: 17px; font-weight: 600; white-space: nowrap; }
+.sp-steps span.is-active { background: #f5f5f7; color: #1c1c1e; }
+.sp-steps .sp-logo { width: 22px; height: 22px; margin-right: 8px; }
+.sp-setup__head { margin: 24px 0 12px; }
+.sp-setup__head span { color: rgba(255, 255, 255, 0.6); font-size: 20px; font-weight: 500; }
+.sp-setup__head h2 { margin: 6px 0 8px; font-size: 54px; line-height: 1.05; font-weight: 700; letter-spacing: -1px; }
+.sp-setup__head p { margin: 0; color: rgba(255, 255, 255, 0.7); font-size: 22px; }
+.sp-grid { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-content: flex-start; align-content: flex-start; height: 716px; margin: 0 -8px; padding: 6px 0; box-sizing: border-box; }
+.sp-tile { width: calc(12.5% - 16px); height: 124px; margin: 8px; padding-top: 15px; border-radius: 22px; box-sizing: border-box; background: rgba(255, 255, 255, 0.06); text-align: center; transition: transform 150ms ease, background-color 150ms ease; }
+.sp-tile .sp-logo { display: block; width: 60px; height: 60px; margin: 0 auto 9px; }
+.sp-tile strong { display: block; padding: 0 8px; overflow: hidden; color: rgba(255, 255, 255, 0.86); font-size: 16px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.sp-tile.is-picked { box-shadow: inset 0 0 0 2px #f5c242; }
+.sp-tile.is-focused { background: #f5f5f7; -webkit-transform: scale(1.08); transform: scale(1.08); box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5); }
+.sp-tile.is-focused strong { color: #1c1c1e; }
+.sp-tile__mark { color: rgba(255, 255, 255, 0.45); font-size: 40px; line-height: 60px; }
+.sp-tile.is-focused .sp-tile__mark { color: #1c1c1e; }
+.sp-setup__note { width: 100%; margin: 8px; color: rgba(255, 255, 255, 0.7); font-size: 22px; }
+.sp-setup__foot { position: absolute; bottom: 30px; left: 78px; color: rgba(255, 255, 255, 0.6); font-size: 18px; font-weight: 500; }
+.sp-setup__foot b { margin-right: 6px; padding: 2px 8px; border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 7px; font-size: 14px; }
+
+/* Highlights reel */
+#sportsReel { background: #000; }
+#sportsReel video { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+.sp-reel__shade { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.25), transparent 45%, rgba(0, 0, 0, 0.82)); }
+.sp-reel__brand { position: absolute; top: 60px; left: 90px; color: rgba(255, 255, 255, 0.86); font-size: 22px; font-weight: 600; text-shadow: 0 2px 12px #000; }
+.sp-reel__meta { position: absolute; bottom: 74px; left: 90px; width: 1100px; text-shadow: 0 3px 16px #000; }
+.sp-reel__week { color: rgba(255, 255, 255, 0.72); font-size: 22px; font-weight: 600; }
+.sp-reel__meta h2 { margin: 8px 0 10px; font-size: 54px; line-height: 1.06; font-weight: 700; letter-spacing: -1px; }
+.sp-reel__meta p { margin: 0; color: rgba(255, 255, 255, 0.7); font-size: 20px; font-weight: 500; }
+.sp-reel__hint { position: absolute; right: 90px; bottom: 78px; padding: 13px 22px; border-radius: 28px; background: rgba(30, 32, 38, 0.8); color: rgba(255, 255, 255, 0.86); font-size: 19px; font-weight: 500; }
+
+/* ---------- big NFL story, top right, 25 seconds ---------- */
+#sportsNews {
+    position: fixed;
+    top: 132px;
+    right: 42px;
+    z-index: 80;
+    display: -webkit-flex;
+    display: flex;
+    width: 700px;
+    padding: 18px;
+    border-left: 6px solid #ff4d5e;
+    border-radius: 24px;
+    box-sizing: border-box;
+    background: rgba(28, 29, 34, 0.97);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    color: #fff;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    -webkit-transform: translateX(40px);
+    transform: translateX(40px);
+    transition: opacity 350ms ease, transform 350ms ease, visibility 0s linear 350ms;
+}
+#sportsNews.is-open { visibility: visible; opacity: 1; -webkit-transform: none; transform: none; transition-delay: 0s; }
+#sportsNews img { -webkit-flex: none; flex: none; width: 190px; height: 107px; margin-right: 18px; border-radius: 12px; object-fit: cover; }
+#sportsNews span { color: #ff5468; font-size: 16px; font-weight: 600; }
+#sportsNews strong { display: block; margin: 5px 0 6px; font-size: 25px; line-height: 1.2; }
+#sportsNews p { max-height: 48px; margin: 0; overflow: hidden; color: rgba(255, 255, 255, 0.7); font-size: 18px; line-height: 1.35; }

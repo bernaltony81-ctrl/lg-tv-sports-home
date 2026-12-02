@@ -1675,8 +1675,18 @@
        needs no new raster. Only the mark changes; the app is the same app. */
     var HA_MARK = '<svg class="vtile__ha" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.939 10.627 13.061.749a1.505 1.505 0 0 0-2.121 0l-9.879 9.878C.478 11.21 0 12.363 0 13.187v9c0 .826.675 1.5 1.5 1.5h9.227l-4.063-4.062a2.034 2.034 0 0 1-.664.113c-1.13 0-2.05-.92-2.05-2.05s.92-2.05 2.05-2.05 2.05.92 2.05 2.05c0 .233-.041.456-.113.665l3.163 3.163V9.928a2.05 2.05 0 0 1-1.15-1.84c0-1.13.92-2.05 2.05-2.05s2.05.92 2.05 2.05a2.05 2.05 0 0 1-1.15 1.84v8.127l3.146-3.146A2.051 2.051 0 0 1 18 12.239c1.13 0 2.05.92 2.05 2.05s-.92 2.05-2.05 2.05c-.25 0-.488-.047-.709-.13L12.9 20.602v3.088h9.6c.825 0 1.5-.675 1.5-1.5v-9c0-.825-.477-1.977-1.061-2.561z"/></svg>';
 
+    /* The Sports tile's mark, a trophy drawn like the icons in icons.js (its size is set in css/sports.css). */
+    var SPORTS_MARK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4"/><path d="M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4"/><path d="M9.5 17h5v3h-5z"/></svg>';
+
     function virtualApps() {
         return [
+            // Sports (sports.js, not in upstream APL Launcher): scores and highlights on its Top Shelf,
+            // a menu on OK. First in the dock, so the TV starts on it.
+            { id: "apl.sports", name: "Sports", virtual: true, accent: "#16824a", eyebrow: "SPORTS",
+              tileHtml: '<div class="vtile vtile--sports">' + SPORTS_MARK + '</div>',
+              shelfHtml: '<div class="brandcard__glyph vtile--sports">' + SPORTS_MARK + '</div>',
+              when: function () { return !!APL.sports; },
+              run: function () { APL.sports.open(); } },
             // TizenTube: its own tile, without going through TizenBrew's screen
             { id: "apl.tizentube", name: "TizenTube", virtual: true, needs: "xvvl3S1bvH.TizenBrewStandalone", accent: "#1fb6e6", eyebrow: "VIDÉO",
               tile: APL.TIZENTUBE_ART.tile, live: "youtube",
@@ -1806,7 +1816,7 @@
             if (own && v.id === "apl.tizentube") return false;
             return (!v.needs || list.some(function (a) { return a.id === v.needs; })) && (!v.when || v.when());
         }).concat(APL.sources ? APL.sources.homeTiles() : []);              // inputs pinned to the Home Screen
-        var tube = usable.filter(function (v) { return v.id === "apl.tizentube"; });
+        var tube = usable.filter(function (v) { return v.id === "apl.sports" || v.id === "apl.tizentube"; });   // first in the dock
         defaultOrder = tube.concat(favs, usable.filter(function (v) { return tube.indexOf(v) === -1; }), rest, APL.folders.all().map(APL.folders.asApp));
         allApps = applySavedOrder(defaultOrder);
         // Artwork already found automatically (kept on the screen): right away

@@ -31,7 +31,7 @@
         profileName: "",            // first name shown in Control Center (Settings)
         clock24: true,
         showHint: true,
-        reduceMotion: false,
+        reduceMotion: true,         // local change (not upstream): on this TV (webOS 5) tile moves ran at about 31 frames a second with the zooms and fades, 53 to 60 without
         dnd: false,
         sleepTimer: 0,              // minutes, 0 = off
         sleepAt: 0,                 // timestamp of the scheduled sleep

@@ -437,7 +437,8 @@
     APL.platform = {
         name: "webos",
         /* The dock's first apps (when installed), as FAVORITES on Samsung: YouTube in TizenTube's place */
-        favorites: ["youtube.leanback.v4", "com.knikt.apltv", "app.hotiptv", "netflix"],
+        // Local change (not upstream): this household's apps, Prime Video first for the NFL
+        favorites: ["amazon", "youtube.leanback.v4", "netflix", "com.disney.disneyplus-prod"],
         allAges: true,                        // what the Top Shelf recommends: all audiences only (liveshelf.js)
         model: model,
         oled: oled,

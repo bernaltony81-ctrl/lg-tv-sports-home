@@ -139,6 +139,9 @@
     }
 
     function auto() {
+        // This copy carries the Sports tile (sports.js), which upstream does not have: an update from
+        // upstream would remove it, so this copy never looks for one. Settings can still check by hand.
+        if (APL.sports) return;
         if (APL.platform && !APL.platform.updates) { if (APL.platform.updateNotice) check(false); return; }
         if (sys.pref("autoUpdate")) check(false);
     }

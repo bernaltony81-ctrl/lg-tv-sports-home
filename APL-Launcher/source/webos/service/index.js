@@ -31,6 +31,14 @@ var os = require("os");
 var fs = require("fs");
 var http = require("http");
 var https = require("https");
+/* Local change (not upstream): this TV's Node (webOS 5) is older than the ones upstream runs on. It has
+   no global URL class, and its https.get() takes no separate options argument. Both work on either here. */
+var URL = global.URL || require("url").URL;
+function httpsGet(src, options, done) {
+    var target = require("url").parse(src);
+    Object.keys(options).forEach(function (key) { target[key] = options[key]; });
+    return https.get(target, done);
+}
 var ssap = require("./ssap.js");
 var pkg = require("./package.json");
 
@@ -481,7 +489,7 @@ service.register("memory", guard(function (message) {
 var DEV_TOKEN = "/var/luna/preferences/devmode_enabled";
 function lge(what, token) {
     return new Promise(function (resolve, reject) {
-        https.get("https://developer.lge.com/secure/" + what + ".dev?sessionToken=" + encodeURIComponent(token), { timeout: 15000 }, function (r) {
+        httpsGet("https://developer.lge.com/secure/" + what + ".dev?sessionToken=" + encodeURIComponent(token), { timeout: 15000 }, function (r) {
             var body = "";
             r.on("data", function (d) { body += d; });
             r.on("end", function () { try { resolve(JSON.parse(body)); } catch (e) { reject(new Error("LG: " + body.slice(0, 80))); } });
@@ -603,7 +611,7 @@ function sendImage(res, img) {
 }
 function proxyIcon(src, k, res) {
     src = src.replace(/^http:\/\/127\.0\.0\.1:3000\//, "https://127.0.0.1:3001/");
-    https.get(src, { rejectUnauthorized: false, timeout: 8000 }, function (r) {
+    httpsGet(src, { rejectUnauthorized: false, timeout: 8000 }, function (r) {
         var parts = [];
         r.on("data", function (d) { parts.push(d); });
         r.on("end", function () {
